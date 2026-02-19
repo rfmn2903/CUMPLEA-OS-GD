@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Cumpleaños de Gianfranco Diaz!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        .neon-text {
+            text-shadow: 0 0 10px #facc15, 0 0 20px #facc15;
+            font-family: 'Orbitron', sans-serif;
+        }
+        .neon-border {
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+            border: 1px solid #facc15;
+        }
+        .gradient-bg {
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex flex-col items-center justify-center p-4">
+
+    <header class="text-center mb-10 mt-8">
+        <h1 class="neon-text text-4xl md:text-6xl font-bold mb-2">GIANFRANCO DIAZ</h1>
+        <p class="text-xl md:text-2xl text-gray-300 tracking-widest uppercase">Birthday Party</p>
+    </header>
+
+    <div id="countdown" class="grid grid-cols-4 gap-2 md:gap-4 text-center mb-10 w-full max-w-md">
+        <div class="bg-black/50 p-3 rounded-lg neon-border">
+            <span id="days" class="block text-2xl font-bold text-yellow-400">00</span>
+            <span class="text-xs uppercase">Días</span>
+        </div>
+        <div class="bg-black/50 p-3 rounded-lg neon-border">
+            <span id="hours" class="block text-2xl font-bold text-yellow-400">00</span>
+            <span class="text-xs uppercase">Hrs</span>
+        </div>
+        <div class="bg-black/50 p-3 rounded-lg neon-border">
+            <span id="minutes" class="block text-2xl font-bold text-yellow-400">00</span>
+            <span class="text-xs uppercase">Min</span>
+        </div>
+        <div class="bg-black/50 p-3 rounded-lg neon-border">
+            <span id="seconds" class="block text-2xl font-bold text-yellow-400">00</span>
+            <span class="text-xs uppercase">Seg</span>
+        </div>
+    </div>
+
+    <main class="w-full max-w-lg bg-white/5 backdrop-blur-md rounded-3xl p-8 border border-white/10 shadow-2xl mb-10">
+        <div class="space-y-6 text-center">
+            <section>
+                <h2 class="text-yellow-400 font-semibold mb-1">CUÁNDO</h2>
+                <p class="text-lg">Fecha Oficial: 27 de marzo</p>
+                <p class="text-2xl font-bold italic">Sábado 28/03 - 9:00 PM</p>
+            </section>
+
+            <hr class="border-white/10">
+
+            <section>
+                <h2 class="text-yellow-400 font-semibold mb-1">DÓNDE</h2>
+                <p class="text-xl mb-4 text-white">La Casa de Benja</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=La+Casa+de+Benja" target="_blank" class="inline-block bg-white text-black font-bold py-2 px-6 rounded-full hover:bg-yellow-400 transition duration-300">
+                    Ver Ubicación 📍
+                </a>
+            </section>
+
+            <div class="bg-yellow-400/10 p-4 rounded-xl border border-yellow-400/30">
+                <p class="text-yellow-400 font-bold uppercase tracking-tighter">⚠️ Aviso Importante</p>
+                <p class="italic text-sm">"Deben ir bien equipados... el que avisa no traiciona."</p>
+            </div>
+        </div>
+    </main>
+
+    <section class="w-full max-w-lg text-center pb-20">
+        <h3 class="text-2xl font-bold mb-4">¿Vienes a celebrar?</h3>
+        <div class="flex flex-col items-center gap-4">
+            <label for="invitados" class="text-gray-400 uppercase text-xs">Cantidad de invitados:</label>
+            <input type="number" id="invitados" min="1" value="1" class="bg-black border border-yellow-400 text-white text-center text-xl p-2 rounded-lg w-24 outline-none focus:ring-2 ring-yellow-400">
+            
+            <button onclick="enviarWhatsApp()" class="bg-yellow-400 hover:bg-yellow-500 text-black font-black py-4 px-10 rounded-xl text-lg shadow-[0_0_20px_rgba(250,204,21,0.4)] transform hover:scale-105 transition-all">
+                CONFIRMAR ASISTENCIA
+            </button>
+        </div>
+    </section>
+
+    <script>
+        // Lógica de WhatsApp
+        function enviarWhatsApp() {
+            const numInvitados = document.getElementById('invitados').value;
+            const telefono = "51989415490";
+            const mensaje = encodeURIComponent(`¡Hola Gianfranco! Confirmo mi asistencia para ${numInvitados} personas. ¡Voy bien equipado! 🍻🔥`);
+            window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
+        }
+
+        // Cuenta regresiva para el 28 de Marzo
+        const targetDate = new Date("March 28, 2025 21:00:00").getTime();
+
+        const countdown = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.getElementById("countdown").innerHTML = "<p class='text-yellow-400 font-bold'>¡LA FIESTA YA EMPEZÓ!</p>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
